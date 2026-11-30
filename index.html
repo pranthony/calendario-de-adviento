@@ -369,7 +369,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       { day: 25, character: "¡Feliz Navidad!", img: "Images/nochebuena/screen.jpeg", icon: "celebration", message: "¡Feliz Navidad de parte de Hello Kitty, My Melody, Kuromi, Cinnamoroll y Pompompurin!", activity: "Abre tu último regalo simbólico y celebra todo lo vivido este año." }
     ];
 
-    const REVIEW_MODE = true;
+    const REVIEW_MODE = false;
     const LOVE_LINES = [
       { love: "No hay lugar donde prefiera estar que a tu lado.", song: "Inspirada en «Can't Help Falling in Love» · Elvis Presley" },
       { love: "Si el mundo se detuviera, me quedaría escuchando tu voz.", song: "Inspirada en «La Vie en Rose» · Édith Piaf" },
@@ -572,12 +572,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off");
       } catch (e) {}
       initSoundToggle();
-      if (soundEnabled) {
-        playSound("open");
-        startBackgroundMusic();
-      } else {
-        stopBackgroundMusic();
-      }
+      if (soundEnabled) playSound("open");
+      else stopBackgroundMusic();
     }
 
     function saveProgress() {
@@ -663,7 +659,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (isFinale) {
           card.setAttribute("data-component-id", "card-door-finale");
           card.setAttribute("data-component-variant", "filled");
-          card.className = `col-span-2 sm:col-span-3 lg:col-span-4 rounded-lg p-gutter-lg flex flex-row items-center justify-between gap-gutter-md border text-left ${isLocked ? "bg-light-surface-container text-light-on-surface-variant border-light-outline-variant opacity-70" : "bg-light-primary text-light-on-primary border-light-primary"} transition-transform duration-state-change ease-state-change ${hoverClasses} ${focusClasses}`;
+          card.className = `col-span-2 sm:col-span-3 lg:col-span-4 rounded-lg p-gutter-lg flex flex-row items-center justify-between gap-gutter-md border text-left ${isLocked ? "bg-light-surface-container text-light-on-surface-variant border-light-outline-variant opacity-70 blur-[2px]" : "bg-light-primary text-light-on-primary border-light-primary"} transition-transform duration-state-change ease-state-change ${hoverClasses} ${focusClasses}`;
           card.innerHTML = `
             <div class="flex items-center gap-gutter-md min-w-0">
               <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-gold-star text-light-on-surface shrink-0">
@@ -682,7 +678,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           card.setAttribute("data-component-id", isLocked ? "card-door-locked" : isCompleted ? "card-door-completed" : "card-interactive-2");
           card.setAttribute("data-component-variant", isLocked ? "locked" : isCompleted ? "filled" : "interactive");
           const tone = isLocked
-            ? "bg-light-surface-container text-light-on-surface-variant opacity-70"
+            ? "bg-light-surface-container text-light-on-surface-variant opacity-70 blur-[2px]"
             : isCompleted
               ? "bg-light-secondary-container text-light-on-secondary-container border-light-outline-variant"
               : "bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant";
@@ -835,6 +831,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const modal = document.getElementById("day-modal");
       if (typeof modal.showModal === "function") modal.showModal();
       if (!locked && !prefersReducedMotion) launchConfetti(false);
+      if (!locked && soundEnabled) startBackgroundMusic();
+      else stopBackgroundMusic();
     }
 
     function closeDayModal() {
@@ -842,6 +840,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         clearTimeout(closeTimer);
         closeTimer = null;
       }
+      stopBackgroundMusic();
       const modal = document.getElementById("day-modal");
       if (typeof modal.close === "function") modal.close();
     }
@@ -1021,9 +1020,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById("day-modal").addEventListener("click", (event) => {
       if (event.target === event.currentTarget) closeDayModal();
     });
-    document.addEventListener("pointerdown", () => {
-      if (soundEnabled) startBackgroundMusic();
-    }, { once: true });
 
     initSoundToggle();
     renderGrid();
