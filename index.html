@@ -276,7 +276,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Footer -->
     <footer class="px-page-margin py-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low text-center">
       <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
-        Calendario de Adviento Sanrio · 25 momentos mágicos de diciembre
+        Calendario de Adviento Sanrio · 25 momentos mágicos de diciembre · Imágenes: Sanrio Wiki
       </p>
     </footer>
 
@@ -339,7 +339,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </dialog>
 
-  <script data-stitch-original-script="86adb4609d5b6959===../../images/char_hello_kitty.jpg|||7b3656c7897c26b5===../../images/char_my_melody.jpg|||932f03851ca43bcc===../../images/char_cinnamoroll.jpg|||6f22163fba8763ee===../../images/char_kuromi.jpg|||8e3bb0ce3e1311b5===../../images/char_pompompurin.jpg|||932f03851ca43bcc===../../images/char_cinnamoroll.jpg|||8e3bb0ce3e1311b5===../../images/char_pompompurin.jpg|||7b3656c7897c26b5===../../images/char_my_melody.jpg|||6f22163fba8763ee===../../images/char_kuromi.jpg|||86adb4609d5b6959===../../images/char_hello_kitty.jpg|||6f22163fba8763ee===../../images/char_kuromi.jpg|||932f03851ca43bcc===../../images/char_cinnamoroll.jpg|||8e3bb0ce3e1311b5===../../images/char_pompompurin.jpg|||7b3656c7897c26b5===../../images/char_my_melody.jpg|||932f03851ca43bcc===../../images/char_cinnamoroll.jpg|||86adb4609d5b6959===../../images/char_hello_kitty.jpg|||7b3656c7897c26b5===../../images/char_my_melody.jpg|||6f22163fba8763ee===../../images/char_kuromi.jpg|||932f03851ca43bcc===../../images/char_cinnamoroll.jpg|||8e3bb0ce3e1311b5===../../images/char_pompompurin.jpg|||932f03851ca43bcc===../../images/char_cinnamoroll.jpg|||7b3656c7897c26b5===../../images/char_my_melody.jpg|||86adb4609d5b6959===../../images/char_hello_kitty.jpg|||b081dcf9f989e160===../../images/hero_sanrio_holiday.jpg|||b081dcf9f989e160===../../images/hero_sanrio_holiday.jpg">
+  <script>
     const ADVENT_DAYS = [
       { day: 1, character: "Hello Kitty", img: "https://lh3.googleusercontent.com/aida/ALJJyrAgAVwJXBEFTRb4vEk14kYxp_eaKEUYB-aPrWs-ZfDtf7q63tXK5pZoj9U3lxu3jFYQa5vJ2BpbQZaAOOpCVrkrek1WTrQrUdGzH3DyKMH9Ch9wZ5uF1Iox4u9M36N-0ZCdGAF8NoHY6LRb4ox__LxzVwdPoEbaZi97kZmQ9TIgYEeKI1RbdFtFckQGocGxAwkYLnIFSejamTp3glNkc2EQhFNCv8UifE5VoQVlLlSlYNkykDQC9HIGsrs", icon: "favorite", message: "¡Bienvenido diciembre! Hello Kitty te desea un mes lleno de pequeños momentos dulces.", activity: "Prepara una bebida calientita y escribe un deseo para este mes." },
       { day: 2, character: "My Melody", img: "https://lh3.googleusercontent.com/aida/ALJJyrDHKIdCGufzBqz0ynqh0jjNq2sP1Z2JFy4TfFyhePHnI85-rC_xqVJ4yb4aiCZgfjcY6M1M9cANun00DPUTeRzAZkP6IjV08K9_5ztb_oqHHRRLgBNh3RTVrAgNH52Tb9T3XCvDIaG0SjZW-QJMJeLoEAGcrTMGXC09YmdynX12d2PYKQicg-WUCOriCLpRsYOV0LfZXHe8vUt_4-5fQP-uTyQr8V4qBIgNM5pw8mqUauQPTPK3dOxx", icon: "local_cafe", message: "My Melody horneó galletas de almendra para compartir contigo.", activity: "Envía un mensaje bonito a alguien que no ves hace tiempo." },
@@ -368,7 +368,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       { day: 25, character: "¡Feliz Navidad!", img: "https://lh3.googleusercontent.com/aida/ALJJyrDYqjEwP9CUVC-vKxxqd2sByj5fPiddy67xJcIxxsbDDv4h0VeFNudlb09MBVBmrHx1bgAJvoPMG9pzhZJU8NsGbbeDwK5uR4XL3qM9kfpAbs7RrM8C3mpFHyhhn1gu4pkPFuD5VaGRbWkflFhsVTv8Q62r6oiPR5dWNCmGkRK81sqzL3E7i6d9Vc04kJftQ0zJt7eYls-FJRMQ4A18Esro-u0ZdZz1xDwiJDnt-i0xyu0NPqv9fog5i9MW80Y", icon: "celebration", message: "¡Feliz Navidad de parte de Hello Kitty, My Melody, Kuromi, Cinnamoroll y Pompompurin!", activity: "Abre tu último regalo simbólico y celebra todo lo vivido este año." }
     ];
 
-    const REVIEW_MODE = true;
+    const REVIEW_MODE = false;
     const LOVE_LINES = [
       { love: "No hay lugar donde prefiera estar que a tu lado.", song: "Inspirada en «Can't Help Falling in Love» · Elvis Presley" },
       { love: "Si el mundo se detuviera, me quedaría escuchando tu voz.", song: "Inspirada en «La Vie en Rose» · Édith Piaf" },
@@ -399,57 +399,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     ADVENT_DAYS.forEach((item) => Object.assign(item, LOVE_LINES[item.day - 1]));
 
-    const ART_PALETTES = [
-      ["#FFE8EB", "#B41254"], ["#FCE2E6", "#D6336C"], ["#A4F3CA", "#176B4B"],
-      ["#FEDAE0", "#7D5500"], ["#FFF0F1", "#B41254"], ["#E0BEC4", "#594045"]
-    ];
-
-    function escapeXml(value) {
-      return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[char]);
-    }
-
-    function characterArt(character, index) {
-      const palette = ART_PALETTES[index % ART_PALETTES.length];
-      const bg = palette[0];
-      const accent = palette[1];
-      const name = character.toLowerCase();
-      let extras = '<circle cx="200" cy="66" r="20" fill="' + accent + '" opacity="0.35"/>';
-      if (name.includes("kuromi")) {
-        extras = '<path d="M112 104 Q200 26 288 104 L292 134 Q200 80 108 134 Z" fill="#3B2B45"/><circle cx="200" cy="64" r="17" fill="#B41254"/>';
-      } else if (name.includes("melody") || name.includes("hello")) {
-        extras = '<path d="M110 104 L142 44 L178 90 Z" fill="#FFFFFF" stroke="' + accent + '" stroke-width="5"/><path d="M290 104 L258 44 L222 90 Z" fill="#FFFFFF" stroke="' + accent + '" stroke-width="5"/><path d="M244 142 l40 -24 l10 42 z" fill="' + accent + '"/>';
-      } else if (name.includes("cinnamoroll") || name.includes("pochacco")) {
-        extras = '<ellipse cx="116" cy="174" rx="23" ry="68" fill="#FFFFFF" stroke="' + accent + '" stroke-width="5" transform="rotate(-18 116 174)"/><ellipse cx="284" cy="174" rx="23" ry="68" fill="#FFFFFF" stroke="' + accent + '" stroke-width="5" transform="rotate(18 284 174)"/>';
-      } else if (name.includes("pompompurin")) {
-        extras = '<ellipse cx="200" cy="92" rx="86" ry="34" fill="#A9743A"/><circle cx="200" cy="62" r="14" fill="' + accent + '"/>';
-      } else if (name.includes("twin")) {
-        extras = '<path d="M200 38 l17 36 l39 6 l-29 28 l7 40 l-34 -19 l-34 19 l7 -40 l-29 -28 l39 -6 z" fill="#FDBA45"/>';
-      }
-      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">'
-        + '<rect width="400" height="400" rx="52" fill="' + bg + '"/>'
-        + '<circle cx="200" cy="208" r="132" fill="#FFFFFF" opacity="0.82"/>'
-        + extras
-        + '<ellipse cx="200" cy="212" rx="98" ry="92" fill="#FFFFFF" stroke="' + accent + '" stroke-width="6"/>'
-        + '<circle cx="166" cy="204" r="10" fill="#26181B"/><circle cx="234" cy="204" r="10" fill="#26181B"/>'
-        + '<ellipse cx="140" cy="232" rx="18" ry="9" fill="#FFB1C2" opacity="0.9"/><ellipse cx="260" cy="232" rx="18" ry="9" fill="#FFB1C2" opacity="0.9"/>'
-        + '<path d="M182 244 Q200 262 218 244" fill="none" stroke="#26181B" stroke-width="6" stroke-linecap="round"/>'
-        + '<path d="M190 222 Q200 230 210 222" fill="none" stroke="#26181B" stroke-width="4" stroke-linecap="round"/>'
-        + '<text x="200" y="356" text-anchor="middle" font-family="Capriola,sans-serif" font-size="25" fill="' + accent + '">' + escapeXml(character) + '</text>'
-        + '</svg>';
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
-
-    function heroArt() {
-      const faces = [110, 290, 490, 680].map((x, i) => '<g transform="translate(' + x + ' ' + (250 + (i % 2) * 18) + ')"><circle cx="0" cy="0" r="62" fill="#FFFFFF" stroke="#B41254" stroke-width="5"/><circle cx="-20" cy="-6" r="6" fill="#26181B"/><circle cx="20" cy="-6" r="6" fill="#26181B"/><path d="M-14 16 Q0 30 14 16" fill="none" stroke="#26181B" stroke-width="4" stroke-linecap="round"/></g>').join("");
-      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">'
-        + '<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE8EB"/><stop offset="1" stop-color="#A4F3CA"/></linearGradient></defs>'
-        + '<rect width="800" height="400" fill="url(#sky)"/>'
-        + '<circle cx="90" cy="80" r="34" fill="#FDBA45"/><circle cx="700" cy="100" r="26" fill="#FDBA45"/>'
-        + faces
-        + '<text x="400" y="370" text-anchor="middle" font-family="Boogaloo,sans-serif" font-size="42" fill="#B41254">Feliz Adviento, mi amor</text>'
-        + '</svg>';
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
+    const IMAGE_PATHS = {
+      "Hello Kitty": "images/hello_kitty.webp",
+      "My Melody": "images/my_melody.webp",
+      "Cinnamoroll": "images/cinnamoroll.webp",
+      "Kuromi": "images/kuromi.webp",
+      "Pompompurin": "images/pompompurin.webp",
+      "Pochacco": "images/pochacco.webp",
+      "Keroppi": "images/keroppi.webp",
+      "Little Twin Stars": "images/little_twin_stars.webp",
+      "Badtz-Maru": "images/badtz_maru.webp",
+      "Tuxedosam": "images/tuxedosam.webp",
+      "Chococat": "images/chococat.webp",
+      "Hangyodon": "images/hangyodon.webp",
+      "Pekkle": "images/pekkle.webp",
+      "Wish me mell": "images/wish_me_mell.webp",
+      "Cogimyun": "images/cogimyun.webp",
+      "Club Sanrio": "images/group.webp",
+      "¡Feliz Navidad!": "images/group.webp"
+    };
 
     const completedDays = new Set();
     const STORAGE_KEY = "sanrio_adviento_completed";
@@ -999,13 +967,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (event.target === event.currentTarget) closeDayModal();
     });
 
-    ADVENT_DAYS.forEach((item, index) => {
-      item.art = characterArt(item.character, index);
+    ADVENT_DAYS.forEach((item) => {
+      item.art = IMAGE_PATHS[item.character] || "images/group.webp";
     });
     const heroImage = document.querySelector('section[aria-label="Bienvenida navideña"] img');
     if (heroImage) {
-      heroImage.src = heroArt();
-      heroImage.alt = "Ilustración navideña con personajes y un árbol";
+      heroImage.src = "images/hero.webp";
+      heroImage.alt = "Personajes de Sanrio celebrando la Navidad";
     }
 
     initSoundToggle();
