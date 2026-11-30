@@ -2,6 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calendario de Adviento Sanrio</title>
+  <link rel="icon" type="image/png" href="Images/hello_kitty/screen.jpeg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -453,6 +454,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     let activeDay = 1;
     let soundEnabled = true;
     let audioCtx = null;
+    let musicTimer = null;
+    let musicNodes = [];
     let closeTimer = null;
     let confettiFrame = null;
 
@@ -503,6 +506,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
+    const MUSIC_PHRASE = [
+      [659.25, 0, 0.22], [659.25, 0.24, 0.22], [659.25, 0.48, 0.42],
+      [659.25, 1, 0.22], [659.25, 1.24, 0.22], [659.25, 1.48, 0.42],
+      [659.25, 2, 0.22], [783.99, 2.24, 0.22], [523.25, 2.48, 0.22],
+      [587.33, 2.72, 0.22], [659.25, 3, 0.5],
+      [440, 3.6, 0.22], [440, 3.84, 0.22], [523.25, 4.08, 0.22], [587.33, 4.32, 0.22]
+    ];
+    const MUSIC_BASS = [261.63, 261.63, 220, 196];
+
+    function playMusicNote(frequency, delay, duration, volume) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const start = ctx.currentTime + delay;
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+      oscillator.type = "triangle";
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume || 0.03, start + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration + 0.05);
+      musicNodes.push(oscillator);
+      oscillator.onended = () => {
+        musicNodes = musicNodes.filter((node) => node !== oscillator);
+      };
+    }
+
+    function scheduleMusicBar() {
+      if (!soundEnabled || !getAudioCtx()) return;
+      MUSIC_PHRASE.forEach((note) => playMusicNote(note[0], note[1], note[2]));
+      MUSIC_BASS.forEach((frequency, index) => playMusicNote(frequency / 2, index * 1.2, 1, 0.018));
+    }
+
+    function startBackgroundMusic() {
+      if (!soundEnabled || musicTimer) return;
+      if (!getAudioCtx()) return;
+      scheduleMusicBar();
+      musicTimer = setInterval(scheduleMusicBar, 4800);
+    }
+
+    function stopBackgroundMusic() {
+      if (musicTimer) clearInterval(musicTimer);
+      musicTimer = null;
+      musicNodes.forEach((oscillator) => {
+        try { oscillator.stop(); } catch (e) {}
+      });
+      musicNodes = [];
+    }
+
     function initSoundToggle() {
       const button = document.getElementById("sound-toggle");
       const icon = document.getElementById("sound-icon");
@@ -517,7 +572,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off");
       } catch (e) {}
       initSoundToggle();
-      if (soundEnabled) playSound("open");
+      if (soundEnabled) {
+        playSound("open");
+        startBackgroundMusic();
+      } else {
+        stopBackgroundMusic();
+      }
     }
 
     function saveProgress() {
@@ -961,6 +1021,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById("day-modal").addEventListener("click", (event) => {
       if (event.target === event.currentTarget) closeDayModal();
     });
+    document.addEventListener("pointerdown", () => {
+      if (soundEnabled) startBackgroundMusic();
+    }, { once: true });
 
     initSoundToggle();
     renderGrid();
