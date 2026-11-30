@@ -659,7 +659,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (isFinale) {
           card.setAttribute("data-component-id", "card-door-finale");
           card.setAttribute("data-component-variant", "filled");
-          card.className = `col-span-2 sm:col-span-3 lg:col-span-4 rounded-lg p-gutter-lg flex flex-row items-center justify-between gap-gutter-md border text-left ${isLocked ? "bg-light-surface-container text-light-on-surface-variant border-light-outline-variant opacity-70 blur-[2px]" : "bg-light-primary text-light-on-primary border-light-primary"} transition-transform duration-state-change ease-state-change ${hoverClasses} ${focusClasses}`;
+          card.className = `col-span-2 sm:col-span-3 lg:col-span-4 rounded-lg p-gutter-lg flex flex-row items-center justify-between gap-gutter-md border text-left ${isLocked ? "bg-light-surface-container text-light-on-surface-variant border-light-outline-variant opacity-70" : "bg-light-primary text-light-on-primary border-light-primary"} transition-transform duration-state-change ease-state-change ${hoverClasses} ${focusClasses}`;
           card.innerHTML = `
             <div class="flex items-center gap-gutter-md min-w-0">
               <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-gold-star text-light-on-surface shrink-0">
@@ -678,7 +678,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           card.setAttribute("data-component-id", isLocked ? "card-door-locked" : isCompleted ? "card-door-completed" : "card-interactive-2");
           card.setAttribute("data-component-variant", isLocked ? "locked" : isCompleted ? "filled" : "interactive");
           const tone = isLocked
-            ? "bg-light-surface-container text-light-on-surface-variant opacity-70 blur-[2px]"
+            ? "bg-light-surface-container text-light-on-surface-variant opacity-70"
             : isCompleted
               ? "bg-light-secondary-container text-light-on-secondary-container border-light-outline-variant"
               : "bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant";
@@ -791,6 +791,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById("modal-song").textContent = item.song;
       image.src = item.img;
       image.alt = item.character;
+      image.classList.toggle("blur-lg", locked);
       IMAGE_CACHE[item.img] = image;
       completeBtn.disabled = false;
 
