@@ -305,6 +305,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <p id="modal-message" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty"></p>
 
+      <div id="modal-love-box" class="rounded-lg bg-blush-tint/70 border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs text-light-primary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md">Una frase para ti</span>
+        </div>
+        <p id="modal-love" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty"></p>
+        <p id="modal-song" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant"></p>
+      </div>
+
       <div id="modal-activity-box" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
         <div class="flex items-center gap-gutter-xs text-light-primary">
           <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
@@ -314,9 +323,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
 
-    <footer class="flex items-center justify-end gap-gutter-sm">
+    <footer class="flex flex-wrap items-center justify-end gap-gutter-sm">
       <button type="button" onclick="closeDayModal()" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface font-body transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant">
         <span data-design-text-token="label-lg" class="font-body text-label-lg">Cerrar</span>
+      </button>
+      <button id="modal-download-btn" type="button" onclick="downloadCard()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-tertiary-container text-light-on-primary-container font-body transition-colors duration-state-change ease-state-change hover:bg-light-tertiary active:scale-95 disabled:opacity-60">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Descargar tarjeta</span>
       </button>
       <!-- COMPONENT: button-primary -->
       <button id="modal-complete-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="completeCurrentDay()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:scale-95">
@@ -355,6 +368,89 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       { day: 25, character: "¡Feliz Navidad!", img: "https://lh3.googleusercontent.com/aida/ALJJyrDYqjEwP9CUVC-vKxxqd2sByj5fPiddy67xJcIxxsbDDv4h0VeFNudlb09MBVBmrHx1bgAJvoPMG9pzhZJU8NsGbbeDwK5uR4XL3qM9kfpAbs7RrM8C3mpFHyhhn1gu4pkPFuD5VaGRbWkflFhsVTv8Q62r6oiPR5dWNCmGkRK81sqzL3E7i6d9Vc04kJftQ0zJt7eYls-FJRMQ4A18Esro-u0ZdZz1xDwiJDnt-i0xyu0NPqv9fog5i9MW80Y", icon: "celebration", message: "¡Feliz Navidad de parte de Hello Kitty, My Melody, Kuromi, Cinnamoroll y Pompompurin!", activity: "Abre tu último regalo simbólico y celebra todo lo vivido este año." }
     ];
 
+    const REVIEW_MODE = true;
+    const LOVE_LINES = [
+      { love: "No hay lugar donde prefiera estar que a tu lado.", song: "Inspirada en «Can't Help Falling in Love» · Elvis Presley" },
+      { love: "Si el mundo se detuviera, me quedaría escuchando tu voz.", song: "Inspirada en «La Vie en Rose» · Édith Piaf" },
+      { love: "Me llevas más alto que cualquier nube de nieve.", song: "Inspirada en «Fly Me to the Moon» · Frank Sinatra" },
+      { love: "Aunque finjo ser dura, contigo siempre me rindo.", song: "Inspirada en «Just the Way You Are» · Bruno Mars" },
+      { love: "Mi día mejora en cuanto apareces.", song: "Inspirada en «You Are the Sunshine of My Life» · Stevie Wonder" },
+      { love: "Camino sin prisa si tu mano va con la mía.", song: "Inspirada en «Something» · The Beatles" },
+      { love: "Tus risas son mi villancico favorito.", song: "Inspirada en «Your Song» · Elton John" },
+      { love: "Brillas incluso en las noches sin estrellas.", song: "Inspirada en «A Thousand Years» · Christina Perri" },
+      { love: "No necesito disfraz para quererte así.", song: "Inspirada en «True Love Ways» · Buddy Holly" },
+      { love: "Me pongo mi moño mejor solo por verte sonreír.", song: "Inspirada en «L-O-V-E» · Nat King Cole" },
+      { love: "Cada historia bonita empieza con tu nombre.", song: "Inspirada en «Wonderful World» · Sam Cooke" },
+      { love: "Me haces reír incluso en los días grises.", song: "Inspirada en «Cheek to Cheek» · Fred Astaire" },
+      { love: "Bailo contigo aunque no suene música.", song: "Inspirada en «Unchained Melody» · The Righteous Brothers" },
+      { love: "Te escribiría cartas aunque supiera que tú las leerás.", song: "Inspirada en «I Will Always Love You» · Whitney Houston" },
+      { love: "Eres la razón dulce de todos mis antojos.", song: "Inspirada en «Bésame Mucho» · Consuelo Velázquez" },
+      { love: "Si pudiera pedir un deseo, ya lo cumplí: eres tú.", song: "Inspirada en «Eres Tú» · Mocedades" },
+      { love: "Tu nombre es mi palabra favorita.", song: "Inspirada en «No Me Platiques Más» · Luis Miguel" },
+      { love: "Contigo hasta el frío sabe a abrigo.", song: "Inspirada en «Te Extraño, Te Olvido, Te Amo» · Ricky Martin" },
+      { love: "En tus brazos encontré mi lugar seguro.", song: "Inspirada en «All of Me» · John Legend" },
+      { love: "Cuento los días solo para volver a verte.", song: "Inspirada en «Mi Persona Favorita» · Camila & Alejandro Sanz" },
+      { love: "Todo lo bueno de diciembre tiene tu cara.", song: "Inspirada en «Contigo en la Distancia» · Luis Miguel" },
+      { love: "Nos bastan dos estrellas: la tuya y la mía.", song: "Inspirada en «Endless Love» · Diana Ross & Lionel Richie" },
+      { love: "Guardé un moño para ti, y también mi corazón.", song: "Inspirada en «Love Me Tender» · Elvis Presley" },
+      { love: "Esta Nochebuena ya no quiero regalos: te tengo a ti.", song: "Inspirada en «Have Yourself a Merry Little Christmas»" },
+      { love: "Feliz Navidad, mi amor; que el año que viene vuelva a encontrarte a mi lado.", song: "Inspirada en «All I Want for Christmas Is You» · Mariah Carey" }
+    ];
+
+    ADVENT_DAYS.forEach((item) => Object.assign(item, LOVE_LINES[item.day - 1]));
+
+    const ART_PALETTES = [
+      ["#FFE8EB", "#B41254"], ["#FCE2E6", "#D6336C"], ["#A4F3CA", "#176B4B"],
+      ["#FEDAE0", "#7D5500"], ["#FFF0F1", "#B41254"], ["#E0BEC4", "#594045"]
+    ];
+
+    function escapeXml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[char]);
+    }
+
+    function characterArt(character, index) {
+      const palette = ART_PALETTES[index % ART_PALETTES.length];
+      const bg = palette[0];
+      const accent = palette[1];
+      const name = character.toLowerCase();
+      let extras = '<circle cx="200" cy="66" r="20" fill="' + accent + '" opacity="0.35"/>';
+      if (name.includes("kuromi")) {
+        extras = '<path d="M112 104 Q200 26 288 104 L292 134 Q200 80 108 134 Z" fill="#3B2B45"/><circle cx="200" cy="64" r="17" fill="#B41254"/>';
+      } else if (name.includes("melody") || name.includes("hello")) {
+        extras = '<path d="M110 104 L142 44 L178 90 Z" fill="#FFFFFF" stroke="' + accent + '" stroke-width="5"/><path d="M290 104 L258 44 L222 90 Z" fill="#FFFFFF" stroke="' + accent + '" stroke-width="5"/><path d="M244 142 l40 -24 l10 42 z" fill="' + accent + '"/>';
+      } else if (name.includes("cinnamoroll") || name.includes("pochacco")) {
+        extras = '<ellipse cx="116" cy="174" rx="23" ry="68" fill="#FFFFFF" stroke="' + accent + '" stroke-width="5" transform="rotate(-18 116 174)"/><ellipse cx="284" cy="174" rx="23" ry="68" fill="#FFFFFF" stroke="' + accent + '" stroke-width="5" transform="rotate(18 284 174)"/>';
+      } else if (name.includes("pompompurin")) {
+        extras = '<ellipse cx="200" cy="92" rx="86" ry="34" fill="#A9743A"/><circle cx="200" cy="62" r="14" fill="' + accent + '"/>';
+      } else if (name.includes("twin")) {
+        extras = '<path d="M200 38 l17 36 l39 6 l-29 28 l7 40 l-34 -19 l-34 19 l7 -40 l-29 -28 l39 -6 z" fill="#FDBA45"/>';
+      }
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">'
+        + '<rect width="400" height="400" rx="52" fill="' + bg + '"/>'
+        + '<circle cx="200" cy="208" r="132" fill="#FFFFFF" opacity="0.82"/>'
+        + extras
+        + '<ellipse cx="200" cy="212" rx="98" ry="92" fill="#FFFFFF" stroke="' + accent + '" stroke-width="6"/>'
+        + '<circle cx="166" cy="204" r="10" fill="#26181B"/><circle cx="234" cy="204" r="10" fill="#26181B"/>'
+        + '<ellipse cx="140" cy="232" rx="18" ry="9" fill="#FFB1C2" opacity="0.9"/><ellipse cx="260" cy="232" rx="18" ry="9" fill="#FFB1C2" opacity="0.9"/>'
+        + '<path d="M182 244 Q200 262 218 244" fill="none" stroke="#26181B" stroke-width="6" stroke-linecap="round"/>'
+        + '<path d="M190 222 Q200 230 210 222" fill="none" stroke="#26181B" stroke-width="4" stroke-linecap="round"/>'
+        + '<text x="200" y="356" text-anchor="middle" font-family="Capriola,sans-serif" font-size="25" fill="' + accent + '">' + escapeXml(character) + '</text>'
+        + '</svg>';
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function heroArt() {
+      const faces = [110, 290, 490, 680].map((x, i) => '<g transform="translate(' + x + ' ' + (250 + (i % 2) * 18) + ')"><circle cx="0" cy="0" r="62" fill="#FFFFFF" stroke="#B41254" stroke-width="5"/><circle cx="-20" cy="-6" r="6" fill="#26181B"/><circle cx="20" cy="-6" r="6" fill="#26181B"/><path d="M-14 16 Q0 30 14 16" fill="none" stroke="#26181B" stroke-width="4" stroke-linecap="round"/></g>').join("");
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">'
+        + '<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE8EB"/><stop offset="1" stop-color="#A4F3CA"/></linearGradient></defs>'
+        + '<rect width="800" height="400" fill="url(#sky)"/>'
+        + '<circle cx="90" cy="80" r="34" fill="#FDBA45"/><circle cx="700" cy="100" r="26" fill="#FDBA45"/>'
+        + faces
+        + '<text x="400" y="370" text-anchor="middle" font-family="Boogaloo,sans-serif" font-size="42" fill="#B41254">Feliz Adviento, mi amor</text>'
+        + '</svg>';
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
     const completedDays = new Set();
     const STORAGE_KEY = "sanrio_adviento_completed";
     const SOUND_KEY = "sanrio_adviento_sound";
@@ -384,6 +480,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function unlockedThrough() {
+      if (REVIEW_MODE) return 25;
       const current = currentAdventDay();
       return demoDay === null ? current : Math.max(current, demoDay);
     }
@@ -393,6 +490,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function featuredDay() {
+      if (REVIEW_MODE) return 1;
       const current = currentAdventDay();
       return current === 0 ? 1 : Math.min(current, 25);
     }
@@ -536,7 +634,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById("progress-count").textContent = `${completedDays.size}/25`;
       const current = currentAdventDay();
       const hint = document.getElementById("grid-hint");
-      hint.textContent = current === 0 ? "Desde el 1 de diciembre" : current >= 25 ? "Todas disponibles" : "Toca para abrir";
+      hint.textContent = REVIEW_MODE ? "Revisando las 25 puertas" : current === 0 ? "Desde el 1 de diciembre" : current >= 25 ? "Todas disponibles" : "Toca para abrir";
       grid.innerHTML = "";
 
       ADVENT_DAYS.forEach((item) => {
@@ -612,7 +710,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       document.getElementById("featured-day-label").textContent = `Día ${day}`;
       const image = document.getElementById("featured-image");
-      image.src = item.img;
+      image.src = item.art;
       image.alt = item.character;
       document.getElementById("featured-character").textContent = item.character;
       document.getElementById("featured-activity").textContent = item.activity;
@@ -642,7 +740,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const status = document.getElementById("hero-status-text");
       const intro = document.getElementById("hero-intro");
       const range = document.getElementById("hero-date-label");
-      if (current === 0) {
+      if (REVIEW_MODE) {
+        status.textContent = "Modo revisión";
+        intro.textContent = "Todas las puertas están abiertas para que las revises con calma.";
+      } else if (current === 0) {
         const remaining = daysUntilDecember();
         status.textContent = remaining === 1 ? "Empieza mañana" : `Faltan ${remaining} días`;
         intro.textContent = "Las 25 puertas se abren del 1 al 25 de diciembre. Vuelve pronto para descubrir la primera sorpresa.";
@@ -674,13 +775,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const message = document.getElementById("modal-message");
       const activity = document.getElementById("modal-activity");
       const activityBox = document.getElementById("modal-activity-box");
+      const loveBox = document.getElementById("modal-love-box");
+      const downloadBtn = document.getElementById("modal-download-btn");
       const image = document.getElementById("modal-image");
       const completeBtn = document.getElementById("modal-complete-btn");
       const completeLabel = document.getElementById("modal-complete-label");
       const body = document.getElementById("modal-body");
 
       document.getElementById("modal-title").textContent = item.character;
-      image.src = item.img;
+      document.getElementById("modal-love").textContent = item.love;
+      document.getElementById("modal-song").textContent = item.song;
+      image.src = item.art;
       image.alt = item.character;
       completeBtn.disabled = false;
 
@@ -690,6 +795,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         message.textContent = `Esta puerta se abre el ${item.day} de diciembre. ¡Vuelve ese día para descubrir la sorpresa de ${item.character}!`;
         activity.textContent = "";
         activityBox.classList.add("hidden");
+        loveBox.classList.add("hidden");
+        downloadBtn.classList.add("hidden");
         completeBtn.classList.add("hidden");
         playSound("locked");
       } else {
@@ -698,6 +805,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         message.textContent = item.message;
         activity.textContent = item.activity;
         activityBox.classList.remove("hidden");
+        loveBox.classList.remove("hidden");
+        downloadBtn.classList.remove("hidden");
         completeBtn.classList.remove("hidden");
         if (isDone) {
           completeBtn.className = "inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-body";
@@ -754,9 +863,150 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       else closeDayModal();
     }
 
+    function loadImage(src) {
+      return new Promise((resolve) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => resolve(null);
+        image.src = src;
+      });
+    }
+
+    function roundedRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + width, y, x + width, y + height, radius);
+      ctx.arcTo(x + width, y + height, x, y + height, radius);
+      ctx.arcTo(x, y + height, x, y, radius);
+      ctx.arcTo(x, y, x + width, y, radius);
+      ctx.closePath();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+      const words = String(text).split(/\s+/);
+      const lines = [];
+      let current = "";
+      words.forEach((word) => {
+        const candidate = current ? `${current} ${word}` : word;
+        if (ctx.measureText(candidate).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = candidate;
+        }
+      });
+      if (current) lines.push(current);
+      lines.slice(0, maxLines).forEach((line, index) => ctx.fillText(line, x, y + index * lineHeight));
+      return Math.min(lines.length, maxLines);
+    }
+
+    async function downloadCard() {
+      const item = ADVENT_DAYS.find((entry) => entry.day === activeDay);
+      if (!item) return;
+      const button = document.getElementById("modal-download-btn");
+      button.disabled = true;
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1350;
+        const ctx = canvas.getContext("2d");
+        const gradient = ctx.createLinearGradient(0, 0, 1080, 1350);
+        gradient.addColorStop(0, "#FFF8F7");
+        gradient.addColorStop(0.55, "#FFD9DF");
+        gradient.addColorStop(1, "#F6DCE0");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        ctx.strokeStyle = "#B41254";
+        ctx.lineWidth = 7;
+        roundedRect(ctx, 44, 44, 992, 1262, 48);
+        ctx.stroke();
+
+        ctx.fillStyle = "#FDBA45";
+        [[120, 150], [960, 190], [150, 1180], [930, 1220]].forEach((point) => {
+          ctx.save();
+          ctx.translate(point[0], point[1]);
+          ctx.rotate(Math.PI / 4);
+          ctx.fillRect(-9, -9, 18, 18);
+          ctx.restore();
+        });
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#B41254";
+        ctx.font = "700 40px 'Courier Prime', monospace";
+        ctx.fillText(`DÍA ${String(item.day).padStart(2, "0")} · DICIEMBRE`, 540, 158);
+
+        const image = await loadImage(item.art);
+        ctx.save();
+        roundedRect(ctx, 240, 210, 600, 420, 44);
+        ctx.clip();
+        if (image) {
+          ctx.drawImage(image, 240, 210, 600, 420);
+        } else {
+          ctx.fillStyle = "#FFE8EB";
+          ctx.fillRect(240, 210, 600, 420);
+          ctx.fillStyle = "#B41254";
+          ctx.font = "700 72px Boogaloo, sans-serif";
+          ctx.fillText(item.character, 540, 450);
+        }
+        ctx.restore();
+
+        ctx.fillStyle = "#26181B";
+        ctx.font = "700 68px Boogaloo, sans-serif";
+        ctx.fillText(item.character, 540, 696);
+
+        ctx.fillStyle = "#B41254";
+        ctx.font = "700 34px Capriola, sans-serif";
+        ctx.fillText("UNA FRASE PARA TI", 540, 760);
+
+        ctx.fillStyle = "#26181B";
+        ctx.font = "44px Capriola, sans-serif";
+        wrapText(ctx, `«${item.love}»`, 540, 820, 880, 58, 3);
+
+        ctx.fillStyle = "#594045";
+        ctx.font = "28px Capriola, sans-serif";
+        wrapText(ctx, item.song, 540, 980, 900, 36, 2);
+
+        ctx.fillStyle = "#176B4B";
+        ctx.font = "700 30px Capriola, sans-serif";
+        ctx.fillText("MINI RETO DE HOY", 540, 1076);
+        ctx.fillStyle = "#26181B";
+        ctx.font = "34px Capriola, sans-serif";
+        wrapText(ctx, item.activity, 540, 1120, 880, 46, 2);
+
+        ctx.fillStyle = "#B41254";
+        ctx.font = "700 28px Capriola, sans-serif";
+        ctx.fillText("Sanrio Adviento · para ti, con amor", 540, 1260);
+
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+        if (!blob) throw new Error("No se pudo generar la imagen");
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `adviento-dia-${String(item.day).padStart(2, "0")}.png`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (e) {
+        window.alert("No se pudo descargar la tarjeta. Inténtalo de nuevo.");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
     document.getElementById("day-modal").addEventListener("click", (event) => {
       if (event.target === event.currentTarget) closeDayModal();
     });
+
+    ADVENT_DAYS.forEach((item, index) => {
+      item.art = characterArt(item.character, index);
+    });
+    const heroImage = document.querySelector('section[aria-label="Bienvenida navideña"] img');
+    if (heroImage) {
+      heroImage.src = heroArt();
+      heroImage.alt = "Ilustración navideña con personajes y un árbol";
+    }
 
     initSoundToggle();
     renderGrid();
