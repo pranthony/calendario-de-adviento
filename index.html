@@ -735,6 +735,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById("modal-song").textContent = item.song;
       image.src = item.img;
       image.alt = item.character;
+      IMAGE_CACHE[item.img] = image;
       completeBtn.disabled = false;
 
       if (locked) {
@@ -811,6 +812,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       else closeDayModal();
     }
 
+    const IMAGE_CACHE = {};
+
     function loadImage(src) {
       return new Promise((resolve) => {
         const image = new Image();
@@ -848,16 +851,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return Math.min(lines.length, maxLines);
     }
 
-    async function downloadCard() {
-      const item = ADVENT_DAYS.find((entry) => entry.day === activeDay);
-      if (!item) return;
-      const button = document.getElementById("modal-download-btn");
-      button.disabled = true;
-      try {
-        const canvas = document.createElement("canvas");
-        canvas.width = 1080;
-        canvas.height = 1350;
-        const ctx = canvas.getContext("2d");
+    function drawCard(ctx, item, image) {
         const gradient = ctx.createLinearGradient(0, 0, 1080, 1350);
         gradient.addColorStop(0, "#FFF8F7");
         gradient.addColorStop(0.55, "#FFD9DF");
@@ -884,14 +878,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ctx.font = "700 40px 'Courier Prime', monospace";
         ctx.fillText(`DÍA ${String(item.day).padStart(2, "0")} · DICIEMBRE`, 540, 158);
 
-        const image = await loadImage(item.img);
         ctx.save();
         roundedRect(ctx, 240, 210, 600, 420, 44);
         ctx.clip();
         if (image) {
-          const scale = Math.min(600 / image.naturalWidth, 420 / image.naturalHeight);
-          const width = image.naturalWidth * scale;
-          const height = image.naturalHeight * scale;
+          const scale = Math.min(600 / (image.naturalWidth || image.width), 420 / (image.naturalHeight || image.height));
+          const width = (image.naturalWidth || image.width) * scale;
+          const height = (image.naturalHeight || image.height) * scale;
           ctx.drawImage(image, 240 + (600 - width) / 2, 210 + (420 - height) / 2, width, height);
         } else {
           ctx.fillStyle = "#FFE8EB";
@@ -929,18 +922,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ctx.font = "700 28px Capriola, sans-serif";
         ctx.fillText("Sanrio Adviento · para ti, con amor", 540, 1260);
 
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-        if (!blob) throw new Error("No se pudo generar la imagen");
-        const url = URL.createObjectURL(blob);
+    }
+
+    async function downloadCard() {
+      const item = ADVENT_DAYS.find((entry) => entry.day === activeDay);
+      if (!item) return;
+      const button = document.getElementById("modal-download-btn");
+      button.disabled = true;
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1350;
+        const ctx = canvas.getContext("2d");
+        const cached = IMAGE_CACHE[item.img];
+        const image = cached && cached.complete && cached.naturalWidth ? cached : await loadImage(item.img);
+        drawCard(ctx, item, image);
+        let url;
+        try {
+          url = canvas.toDataURL("image/png");
+        } catch (e) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          drawCard(ctx, item, null);
+          url = canvas.toDataURL("image/png");
+        }
         const link = document.createElement("a");
         link.href = url;
         link.download = `adviento-dia-${String(item.day).padStart(2, "0")}.png`;
         document.body.appendChild(link);
         link.click();
         link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
       } catch (e) {
-        window.alert("No se pudo descargar la tarjeta. Inténtalo de nuevo.");
+        window.alert("No se pudo descargar la tarjeta: " + (e && e.message ? e.message : e));
       } finally {
         button.disabled = false;
       }
