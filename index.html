@@ -948,6 +948,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (event.target === event.currentTarget) closeDayModal();
     });
 
+    const IMAGE_PATHS = {
+      "Hello Kitty": "Images/hello_kitty/screen.jpeg",
+      "My Melody": "Images/my_melody/screen.jpeg",
+      "Cinnamoroll": "Images/cinnamoroll/screen.jpeg",
+      "Kuromi": "Images/kuromi/screen.jpeg",
+      "Pompompurin": "Images/pompompurin/screen.jpeg",
+      "Pochacco": "Images/pochacco/screen.jpeg",
+      "Keroppi": "Images/keroppi/screen.jpeg",
+      "Little Twin Stars": "Images/little_twin_stars/screen.jpeg",
+      "Badtz-Maru": "Images/badtz_maru/screen.jpeg",
+      "Tuxedosam": "Images/tuxedosam/screen.jpeg",
+      "Chococat": "Images/chococat/screen.jpeg",
+      "Hangyodon": "Images/hangyodon/screen.jpeg",
+      "Pekkle": "Images/pekkle/screen.jpeg",
+      "Wish me mell": "Images/wish_me_mell.jpeg",
+      "Cogimyun": "Images/cogimyun/screen.jpeg",
+      "Club Sanrio": "Images/club_sanrio_navidad/screen.jpeg",
+      "¡Feliz Navidad!": "Images/nochebuena/screen.jpeg"
+    };
+
+    ADVENT_DAYS.forEach((item) => {
+      item.img = IMAGE_PATHS[item.character] || "Images/club_sanrio_navidad/screen.jpeg";
+    });
+    const heroImage = document.querySelector('section[aria-label="Bienvenida navideña"] img');
+    if (heroImage) {
+      heroImage.src = "Images/club_sanrio_navidad/screen.jpeg";
+      heroImage.alt = "Personajes de Sanrio celebrando la Navidad";
+    }
+
     initSoundToggle();
     renderGrid();
     renderFeatured();
