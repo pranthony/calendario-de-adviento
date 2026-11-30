@@ -1,0 +1,767 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario de Adviento Sanrio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-star': '#FDBA45',
+        'blush-tint': '#FFD9DF',
+        'mint-tint': '#A4F3CA',
+        'light-primary': '#B41254',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6336C',
+        'light-on-primary-container': '#FFFCFF',
+        'light-secondary': '#176B4B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A1F0C7',
+        'light-on-secondary-container': '#1D704F',
+        'light-tertiary': '#7D5500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9D6C00',
+        'light-on-tertiary-container': '#FFFDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#26181B',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#EED4D8',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F1',
+        'light-surface-container': '#FFE8EB',
+        'light-surface-container-high': '#FCE2E6',
+        'light-surface-container-highest': '#F6DCE0',
+        'light-on-surface': '#26181B',
+        'light-surface-variant': '#FEDAE0',
+        'light-on-surface-variant': '#594045',
+        'light-outline': '#8C7075',
+        'light-outline-variant': '#E0BEC4',
+        'light-inverse-surface': '#3C2C2F',
+        'light-inverse-on-surface': '#FFECEE',
+        'light-inverse-primary': '#FFB1C2',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB1C2',
+        'dark-on-primary': '#66002B',
+        'dark-primary-container': '#D6336C',
+        'dark-on-primary-container': '#FFFCFF',
+        'dark-secondary': '#88D6AF',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#005F3F',
+        'dark-on-secondary-container': '#88D6AE',
+        'dark-tertiary': '#FDBA45',
+        'dark-on-tertiary': '#432C00',
+        'dark-tertiary-container': '#9D6C00',
+        'dark-on-tertiary-container': '#FFFDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D1013',
+        'dark-on-background': '#F6DCE0',
+        'dark-surface': '#1D1013',
+        'dark-surface-dim': '#1D1013',
+        'dark-surface-bright': '#463538',
+        'dark-surface-container-lowest': '#170B0D',
+        'dark-surface-container-low': '#26181B',
+        'dark-surface-container': '#2A1C1F',
+        'dark-surface-container-high': '#352629',
+        'dark-surface-container-highest': '#413034',
+        'dark-on-surface': '#F6DCE0',
+        'dark-surface-variant': '#594045',
+        'dark-on-surface-variant': '#E0BEC4',
+        'dark-outline': '#A8898E',
+        'dark-outline-variant': '#594045',
+        'dark-inverse-surface': '#F6DCE0',
+        'dark-inverse-on-surface': '#3C2C2F',
+        'dark-inverse-primary': '#B71656',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+        'mono': ['"Courier Prime"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'door-open': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'door-open': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'door-open': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Capriola&amp;family=Courier+Prime:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes doorPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes badgePop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+    #day-modal[open] { animation: modalIn 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .door-animate { animation: doorPop 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .badge-animate { animation: badgePop 320ms ease-out; }
+    @media (prefers-reduced-motion: reduce) {
+      #day-modal[open], .door-animate, .badge-animate { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased lg:py-gutter-xl">
+  <div class="min-h-screen w-full max-w-md lg:max-w-5xl mx-auto bg-light-surface lg:rounded-xl lg:shadow-lg lg:overflow-hidden flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md lg:px-gutter-xl lg:py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">celebration</span>
+        </span>
+        <div>
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary leading-none">Sanrio Adviento</h1>
+          <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">25 días hasta Navidad</p>
+        </div>
+      </div>
+
+      <!-- Sound and Progress Badge -->
+      <div class="flex items-center gap-gutter-xs">
+        <button id="sound-toggle" type="button" aria-label="Silenciar sonidos" aria-pressed="false" onclick="toggleSound()" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-high text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span id="sound-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+        </button>
+        <span id="progress-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container tabular-nums">
+          <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span id="progress-count" data-design-text-token="label-md" class="font-body text-label-md">0/25</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-section">
+
+      <!-- Festive Hero Banner -->
+      <section aria-label="Bienvenida navideña" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex flex-col md:flex-row">
+        <div class="relative w-full h-44 md:w-1/2 md:h-auto md:min-h-[236px] shrink-0 bg-light-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYqjEwP9CUVC-vKxxqd2sByj5fPiddy67xJcIxxsbDDv4h0VeFNudlb09MBVBmrHx1bgAJvoPMG9pzhZJU8NsGbbeDwK5uR4XL3qM9kfpAbs7RrM8C3mpFHyhhn1gu4pkPFuD5VaGRbWkflFhsVTv8Q62r6oiPR5dWNCmGkRK81sqzL3E7i6d9Vc04kJftQ0zJt7eYls-FJRMQ4A18Esro-u0ZdZz1xDwiJDnt-i0xyu0NPqv9fog5i9MW80Y" alt="Personajes de Sanrio celebrando la Navidad junto al árbol con regalos" class="w-full h-full object-cover">
+        </div>
+        <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-sm justify-center md:w-1/2">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">
+              <span id="hero-status-text" data-design-text-token="label-sm" class="font-body text-label-sm">Edición Diciembre</span>
+            </span>
+            <span id="hero-date-label" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">1 – 25 DIC</span>
+          </div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">
+            Una sorpresa y mini reto cada día con tus amigos de Sanrio
+          </h2>
+          <p id="hero-intro" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Toca cualquier puerta numerada para descubrir el mensaje del día y completar su actividad navideña.
+          </p>
+        </div>
+      </section>
+
+      <!-- Today's Featured Activity Card -->
+      <section aria-labelledby="today-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="today-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            Puerta destacada de hoy
+          </h2>
+          <span id="featured-day-label" data-design-text-token="label-md" class="font-body text-label-md text-light-primary">Día 1</span>
+        </div>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center gap-gutter-md shadow-sm">
+          <img id="featured-image" src="" alt="" class="w-24 h-24 lg:w-32 lg:h-32 rounded-lg object-cover border border-light-outline-variant shrink-0">
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <h3 id="featured-character" data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Hello Kitty</h3>
+            <p id="featured-activity" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Prepara tu bebida favorita y escribe un deseo bonito para diciembre.</p>
+            <div class="pt-gutter-xs">
+              <button id="featured-button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openFeaturedDay()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100">
+                <span id="featured-button-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">redeem</span>
+                <span id="featured-button-label" data-design-text-token="label-lg" class="font-body text-label-lg">Abrir Día 1</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 25-Day Advent Calendar Grid -->
+      <section aria-labelledby="grid-heading" class="flex flex-col gap-gutter-md pb-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="grid-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            Las 25 puertas de Adviento
+          </h2>
+          <span id="grid-hint" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Toca para abrir</span>
+        </div>
+
+        <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- Populated dynamically with all 25 Sanrio doors -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="px-page-margin py-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low text-center">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+        Calendario de Adviento Sanrio · 25 momentos mágicos de diciembre
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Surprise Modal (modal-standard) -->
+  <!-- COMPONENT: modal-standard -->
+  <dialog id="day-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-title" aria-describedby="modal-desc modal-body" class="relative overflow-hidden w-[calc(100%-32px)] max-w-sm sm:max-w-md rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-xl shadow-lg backdrop:bg-light-scrim/50 m-auto">
+    <canvas id="confetti-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span id="modal-day-pill" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">DÍA 01 · DICIEMBRE</span>
+        <h2 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Hello Kitty</h2>
+        <p id="modal-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mensaje y mini actividad del día</p>
+      </div>
+      <!-- COMPONENT: button-icon -->
+      <button id="modal-close-x" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cerrar diálogo" onclick="closeDayModal()" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-high text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="modal-body" class="flex flex-col gap-gutter-md mb-gutter-lg">
+      <div class="w-full h-44 rounded-lg bg-light-surface-container overflow-hidden border border-light-outline-variant">
+        <img id="modal-image" src="https://lh3.googleusercontent.com/aida/ALJJyrAgAVwJXBEFTRb4vEk14kYxp_eaKEUYB-aPrWs-ZfDtf7q63tXK5pZoj9U3lxu3jFYQa5vJ2BpbQZaAOOpCVrkrek1WTrQrUdGzH3DyKMH9Ch9wZ5uF1Iox4u9M36N-0ZCdGAF8NoHY6LRb4ox__LxzVwdPoEbaZi97kZmQ9TIgYEeKI1RbdFtFckQGocGxAwkYLnIFSejamTp3glNkc2EQhFNCv8UifE5VoQVlLlSlYNkykDQC9HIGsrs" alt class="w-full h-full object-cover">
+      </div>
+
+      <p id="modal-message" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty"></p>
+
+      <div id="modal-activity-box" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs text-light-primary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md">Mini actividad de hoy</span>
+        </div>
+        <p id="modal-activity" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty"></p>
+      </div>
+    </div>
+
+    <footer class="flex items-center justify-end gap-gutter-sm">
+      <button type="button" onclick="closeDayModal()" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface font-body transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Cerrar</span>
+      </button>
+      <!-- COMPONENT: button-primary -->
+      <button id="modal-complete-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="completeCurrentDay()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span id="modal-complete-label" data-design-text-token="label-lg" class="font-body text-label-lg">Completar reto</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script data-stitch-original-script="86adb4609d5b6959===../../images/char_hello_kitty.jpg|||7b3656c7897c26b5===../../images/char_my_melody.jpg|||932f03851ca43bcc===../../images/char_cinnamoroll.jpg|||6f22163fba8763ee===../../images/char_kuromi.jpg|||8e3bb0ce3e1311b5===../../images/char_pompompurin.jpg|||932f03851ca43bcc===../../images/char_cinnamoroll.jpg|||8e3bb0ce3e1311b5===../../images/char_pompompurin.jpg|||7b3656c7897c26b5===../../images/char_my_melody.jpg|||6f22163fba8763ee===../../images/char_kuromi.jpg|||86adb4609d5b6959===../../images/char_hello_kitty.jpg|||6f22163fba8763ee===../../images/char_kuromi.jpg|||932f03851ca43bcc===../../images/char_cinnamoroll.jpg|||8e3bb0ce3e1311b5===../../images/char_pompompurin.jpg|||7b3656c7897c26b5===../../images/char_my_melody.jpg|||932f03851ca43bcc===../../images/char_cinnamoroll.jpg|||86adb4609d5b6959===../../images/char_hello_kitty.jpg|||7b3656c7897c26b5===../../images/char_my_melody.jpg|||6f22163fba8763ee===../../images/char_kuromi.jpg|||932f03851ca43bcc===../../images/char_cinnamoroll.jpg|||8e3bb0ce3e1311b5===../../images/char_pompompurin.jpg|||932f03851ca43bcc===../../images/char_cinnamoroll.jpg|||7b3656c7897c26b5===../../images/char_my_melody.jpg|||86adb4609d5b6959===../../images/char_hello_kitty.jpg|||b081dcf9f989e160===../../images/hero_sanrio_holiday.jpg|||b081dcf9f989e160===../../images/hero_sanrio_holiday.jpg">
+    const ADVENT_DAYS = [
+      { day: 1, character: "Hello Kitty", img: "https://lh3.googleusercontent.com/aida/ALJJyrAgAVwJXBEFTRb4vEk14kYxp_eaKEUYB-aPrWs-ZfDtf7q63tXK5pZoj9U3lxu3jFYQa5vJ2BpbQZaAOOpCVrkrek1WTrQrUdGzH3DyKMH9Ch9wZ5uF1Iox4u9M36N-0ZCdGAF8NoHY6LRb4ox__LxzVwdPoEbaZi97kZmQ9TIgYEeKI1RbdFtFckQGocGxAwkYLnIFSejamTp3glNkc2EQhFNCv8UifE5VoQVlLlSlYNkykDQC9HIGsrs", icon: "favorite", message: "¡Bienvenido diciembre! Hello Kitty te desea un mes lleno de pequeños momentos dulces.", activity: "Prepara una bebida calientita y escribe un deseo para este mes." },
+      { day: 2, character: "My Melody", img: "https://lh3.googleusercontent.com/aida/ALJJyrDHKIdCGufzBqz0ynqh0jjNq2sP1Z2JFy4TfFyhePHnI85-rC_xqVJ4yb4aiCZgfjcY6M1M9cANun00DPUTeRzAZkP6IjV08K9_5ztb_oqHHRRLgBNh3RTVrAgNH52Tb9T3XCvDIaG0SjZW-QJMJeLoEAGcrTMGXC09YmdynX12d2PYKQicg-WUCOriCLpRsYOV0LfZXHe8vUt_4-5fQP-uTyQr8V4qBIgNM5pw8mqUauQPTPK3dOxx", icon: "local_cafe", message: "My Melody horneó galletas de almendra para compartir contigo.", activity: "Envía un mensaje bonito a alguien que no ves hace tiempo." },
+      { day: 3, character: "Cinnamoroll", img: "https://lh3.googleusercontent.com/aida/ALJJyrDJGf3wTH3omXIHyW1ah4GT5ssRYfRU30bUu4-LNXe-E_IOWfQFd1BbbizDHjuwOCcujQpLSYZgta3-CUEL_WmwmBz_t2eIFB_f2e1HG2SsYIl6cmKi-QZ2Xgi3cAfew8xNQOGQIdzVdwulQtrXxotQ4PSpn1m1_LIcxEL1yTuDeckmazC_aYRJ022_asqIFrawWEtnQ0bjOFwBROBwYU6TQxDzRrpzzBHtNsWcDfo93FwY1LviDp-4iIQ", icon: "cloud", message: "Cinnamoroll voló entre nubes de nieve para traerte buena energía.", activity: "Mira por la ventana 1 minuto y respira profundo tres veces." },
+      { day: 4, character: "Kuromi", img: "https://lh3.googleusercontent.com/aida/ALJJyrA8KjEu1d5g0Dk1p_0_EeZTxDr25CsTtKJ2X9B4BI_b8z7c6OyvN8jP6k9IlK-I7ZoAQ0Optwj1rXspI3LNjeFsTG5vFhGllcwQMETcsdaVFPoNG6zyY_Yg_11WcqpLDjfY6wd0iM-477NAM21OUnsiEWIaihm4yU2BocKFIM1ARm0xR07jF-mKcgb6O3dZc__rR2JCXBxbYTh1Ama-pWr3qhTufZlqsiH9V8O1AayMFpo2FA", icon: "bolt", message: "¡Kuromi dice que hoy te consientas sin culpa!", activity: "Pon tu canción favorita y báilala aunque sea 30 segundos." },
+      { day: 5, character: "Pompompurin", img: "https://lh3.googleusercontent.com/aida/ALJJyrBq7Fe-jElLfZysA1BWNasAoJZe3C808jke2VG-DvNmv65EWjswiq6Dgbyq2CuNfTiS1YsfaBO1M696qLUXx3-LwopdixmFwFLiXV1gXctcbXGDkfBBRBV5To9toTPGHbc0IXZP-F6szm0vG670fdzpr89mcJeXyB0jvq0_U4jcGtHqJ_-u4Lecl5r00F1fWS3VSUbmQ2MOeM49Z7CnHxgRRklxf3GmepxVxLIExFQS4PIyrGjDDP3Frfc", icon: "bakery_dining", message: "Pompompurin encontró el suéter más cómodo para el frío.", activity: "Disfruta tu snack o postre favorito con calma." },
+      { day: 6, character: "Pochacco", img: "https://lh3.googleusercontent.com/aida/ALJJyrDJGf3wTH3omXIHyW1ah4GT5ssRYfRU30bUu4-LNXe-E_IOWfQFd1BbbizDHjuwOCcujQpLSYZgta3-CUEL_WmwmBz_t2eIFB_f2e1HG2SsYIl6cmKi-QZ2Xgi3cAfew8xNQOGQIdzVdwulQtrXxotQ4PSpn1m1_LIcxEL1yTuDeckmazC_aYRJ022_asqIFrawWEtnQ0bjOFwBROBwYU6TQxDzRrpzzBHtNsWcDfo93FwY1LviDp-4iIQ", icon: "directions_run", message: "Pochacco salió a caminar bajo las luces navideñas.", activity: "Da un paseo corto o estira los brazos y la espalda." },
+      { day: 7, character: "Keroppi", img: "https://lh3.googleusercontent.com/aida/ALJJyrBq7Fe-jElLfZysA1BWNasAoJZe3C808jke2VG-DvNmv65EWjswiq6Dgbyq2CuNfTiS1YsfaBO1M696qLUXx3-LwopdixmFwFLiXV1gXctcbXGDkfBBRBV5To9toTPGHbc0IXZP-F6szm0vG670fdzpr89mcJeXyB0jvq0_U4jcGtHqJ_-u4Lecl5r00F1fWS3VSUbmQ2MOeM49Z7CnHxgRRklxf3GmepxVxLIExFQS4PIyrGjDDP3Frfc", icon: "music_note", message: "Keroppi ensaya villancicos junto al estanque congelado.", activity: "Escucha una canción navideña o alegre mientras ordenas tu espacio." },
+      { day: 8, character: "Little Twin Stars", img: "https://lh3.googleusercontent.com/aida/ALJJyrDHKIdCGufzBqz0ynqh0jjNq2sP1Z2JFy4TfFyhePHnI85-rC_xqVJ4yb4aiCZgfjcY6M1M9cANun00DPUTeRzAZkP6IjV08K9_5ztb_oqHHRRLgBNh3RTVrAgNH52Tb9T3XCvDIaG0SjZW-QJMJeLoEAGcrTMGXC09YmdynX12d2PYKQicg-WUCOriCLpRsYOV0LfZXHe8vUt_4-5fQP-uTyQr8V4qBIgNM5pw8mqUauQPTPK3dOxx", icon: "auto_awesome", message: "Kiki y Lala iluminan la noche con polvo de estrellas.", activity: "Anota 3 cosas buenas que te pasaron esta semana." },
+      { day: 9, character: "Badtz-Maru", img: "https://lh3.googleusercontent.com/aida/ALJJyrA8KjEu1d5g0Dk1p_0_EeZTxDr25CsTtKJ2X9B4BI_b8z7c6OyvN8jP6k9IlK-I7ZoAQ0Optwj1rXspI3LNjeFsTG5vFhGllcwQMETcsdaVFPoNG6zyY_Yg_11WcqpLDjfY6wd0iM-477NAM21OUnsiEWIaihm4yU2BocKFIM1ARm0xR07jF-mKcgb6O3dZc__rR2JCXBxbYTh1Ama-pWr3qhTufZlqsiH9V8O1AayMFpo2FA", icon: "ac_unit", message: "Badtz-Maru finge que no le gusta la Navidad, pero ya decoró su cuarto.", activity: "Haz una lista rápida de 3 regalos o detalles que te harían ilusión." },
+      { day: 10, character: "Tuxedosam", img: "https://lh3.googleusercontent.com/aida/ALJJyrAgAVwJXBEFTRb4vEk14kYxp_eaKEUYB-aPrWs-ZfDtf7q63tXK5pZoj9U3lxu3jFYQa5vJ2BpbQZaAOOpCVrkrek1WTrQrUdGzH3DyKMH9Ch9wZ5uF1Iox4u9M36N-0ZCdGAF8NoHY6LRb4ox__LxzVwdPoEbaZi97kZmQ9TIgYEeKI1RbdFtFckQGocGxAwkYLnIFSejamTp3glNkc2EQhFNCv8UifE5VoQVlLlSlYNkykDQC9HIGsrs", icon: "checkroom", message: "Tuxedosam eligió su moño rojo especial de diciembre.", activity: "Usa hoy una prenda, accesorio o color que te haga sentir genial." },
+      { day: 11, character: "Chococat", img: "https://lh3.googleusercontent.com/aida/ALJJyrA8KjEu1d5g0Dk1p_0_EeZTxDr25CsTtKJ2X9B4BI_b8z7c6OyvN8jP6k9IlK-I7ZoAQ0Optwj1rXspI3LNjeFsTG5vFhGllcwQMETcsdaVFPoNG6zyY_Yg_11WcqpLDjfY6wd0iM-477NAM21OUnsiEWIaihm4yU2BocKFIM1ARm0xR07jF-mKcgb6O3dZc__rR2JCXBxbYTh1Ama-pWr3qhTufZlqsiH9V8O1AayMFpo2FA", icon: "menu_book", message: "Chococat siempre sabe las mejores historias de invierno.", activity: "Lee 5 páginas de un libro, cómic o artículo interesante." },
+      { day: 12, character: "Hangyodon", img: "https://lh3.googleusercontent.com/aida/ALJJyrDJGf3wTH3omXIHyW1ah4GT5ssRYfRU30bUu4-LNXe-E_IOWfQFd1BbbizDHjuwOCcujQpLSYZgta3-CUEL_WmwmBz_t2eIFB_f2e1HG2SsYIl6cmKi-QZ2Xgi3cAfew8xNQOGQIdzVdwulQtrXxotQ4PSpn1m1_LIcxEL1yTuDeckmazC_aYRJ022_asqIFrawWEtnQ0bjOFwBROBwYU6TQxDzRrpzzBHtNsWcDfo93FwY1LviDp-4iIQ", icon: "sentiment_very_satisfied", message: "Hangyodon quiere hacerte reír a mitad de camino.", activity: "Cuéntale un chiste o comparte un meme divertido con un amigo." },
+      { day: 13, character: "Pekkle", img: "https://lh3.googleusercontent.com/aida/ALJJyrBq7Fe-jElLfZysA1BWNasAoJZe3C808jke2VG-DvNmv65EWjswiq6Dgbyq2CuNfTiS1YsfaBO1M696qLUXx3-LwopdixmFwFLiXV1gXctcbXGDkfBBRBV5To9toTPGHbc0IXZP-F6szm0vG670fdzpr89mcJeXyB0jvq0_U4jcGtHqJ_-u4Lecl5r00F1fWS3VSUbmQ2MOeM49Z7CnHxgRRklxf3GmepxVxLIExFQS4PIyrGjDDP3Frfc", icon: "celebration", message: "Pekkle está practicando pasos de tap en la nieve.", activity: "Aprende o inventa un paso sencillo de baile o saludo divertido." },
+      { day: 14, character: "Wish me mell", img: "https://lh3.googleusercontent.com/aida/ALJJyrDHKIdCGufzBqz0ynqh0jjNq2sP1Z2JFy4TfFyhePHnI85-rC_xqVJ4yb4aiCZgfjcY6M1M9cANun00DPUTeRzAZkP6IjV08K9_5ztb_oqHHRRLgBNh3RTVrAgNH52Tb9T3XCvDIaG0SjZW-QJMJeLoEAGcrTMGXC09YmdynX12d2PYKQicg-WUCOriCLpRsYOV0LfZXHe8vUt_4-5fQP-uTyQr8V4qBIgNM5pw8mqUauQPTPK3dOxx", icon: "mail", message: "Wish me mell tiene una carta lista en el buzón del bosque.", activity: "Escribe una nota de agradecimiento para alguien cercano." },
+      { day: 15, character: "Cogimyun", img: "https://lh3.googleusercontent.com/aida/ALJJyrDJGf3wTH3omXIHyW1ah4GT5ssRYfRU30bUu4-LNXe-E_IOWfQFd1BbbizDHjuwOCcujQpLSYZgta3-CUEL_WmwmBz_t2eIFB_f2e1HG2SsYIl6cmKi-QZ2Xgi3cAfew8xNQOGQIdzVdwulQtrXxotQ4PSpn1m1_LIcxEL1yTuDeckmazC_aYRJ022_asqIFrawWEtnQ0bjOFwBROBwYU6TQxDzRrpzzBHtNsWcDfo93FwY1LviDp-4iIQ", icon: "flare", message: "Cogimyun sueña con convertirse en un delicioso panecillo navideño.", activity: "Tómate 5 minutos sin pantallas para descansar la vista." },
+      { day: 16, character: "Hello Kitty", img: "https://lh3.googleusercontent.com/aida/ALJJyrAgAVwJXBEFTRb4vEk14kYxp_eaKEUYB-aPrWs-ZfDtf7q63tXK5pZoj9U3lxu3jFYQa5vJ2BpbQZaAOOpCVrkrek1WTrQrUdGzH3DyKMH9Ch9wZ5uF1Iox4u9M36N-0ZCdGAF8NoHY6LRb4ox__LxzVwdPoEbaZi97kZmQ9TIgYEeKI1RbdFtFckQGocGxAwkYLnIFSejamTp3glNkc2EQhFNCv8UifE5VoQVlLlSlYNkykDQC9HIGsrs", icon: "photo_camera", message: "¡Faltan solo 9 días! Hello Kitty prepara la cámara.", activity: "Toma una foto de algo acogedor o luminoso que veas hoy." },
+      { day: 17, character: "My Melody", img: "https://lh3.googleusercontent.com/aida/ALJJyrDHKIdCGufzBqz0ynqh0jjNq2sP1Z2JFy4TfFyhePHnI85-rC_xqVJ4yb4aiCZgfjcY6M1M9cANun00DPUTeRzAZkP6IjV08K9_5ztb_oqHHRRLgBNh3RTVrAgNH52Tb9T3XCvDIaG0SjZW-QJMJeLoEAGcrTMGXC09YmdynX12d2PYKQicg-WUCOriCLpRsYOV0LfZXHe8vUt_4-5fQP-uTyQr8V4qBIgNM5pw8mqUauQPTPK3dOxx", icon: "volunteer_activism", message: "My Melody te recuerda que los pequeños gestos valen oro.", activity: "Haz un cumplido sincero a una persona hoy." },
+      { day: 18, character: "Kuromi", img: "https://lh3.googleusercontent.com/aida/ALJJyrA8KjEu1d5g0Dk1p_0_EeZTxDr25CsTtKJ2X9B4BI_b8z7c6OyvN8jP6k9IlK-I7ZoAQ0Optwj1rXspI3LNjeFsTG5vFhGllcwQMETcsdaVFPoNG6zyY_Yg_11WcqpLDjfY6wd0iM-477NAM21OUnsiEWIaihm4yU2BocKFIM1ARm0xR07jF-mKcgb6O3dZc__rR2JCXBxbYTh1Ama-pWr3qhTufZlqsiH9V8O1AayMFpo2FA", icon: "palette", message: "Kuromi está diseñando etiquetas rebeldes para sus regalos.", activity: "Dibuja un garabato rápido de un árbol o estrella en un papel." },
+      { day: 19, character: "Cinnamoroll", img: "https://lh3.googleusercontent.com/aida/ALJJyrDJGf3wTH3omXIHyW1ah4GT5ssRYfRU30bUu4-LNXe-E_IOWfQFd1BbbizDHjuwOCcujQpLSYZgta3-CUEL_WmwmBz_t2eIFB_f2e1HG2SsYIl6cmKi-QZ2Xgi3cAfew8xNQOGQIdzVdwulQtrXxotQ4PSpn1m1_LIcxEL1yTuDeckmazC_aYRJ022_asqIFrawWEtnQ0bjOFwBROBwYU6TQxDzRrpzzBHtNsWcDfo93FwY1LviDp-4iIQ", icon: "cookie", message: "El Café Cinnamon huele a canela recién horneada.", activity: "Bebe un vaso de agua o té calientito para recargar pilas." },
+      { day: 20, character: "Pompompurin", img: "https://lh3.googleusercontent.com/aida/ALJJyrBq7Fe-jElLfZysA1BWNasAoJZe3C808jke2VG-DvNmv65EWjswiq6Dgbyq2CuNfTiS1YsfaBO1M696qLUXx3-LwopdixmFwFLiXV1gXctcbXGDkfBBRBV5To9toTPGHbc0IXZP-F6szm0vG670fdzpr89mcJeXyB0jvq0_U4jcGtHqJ_-u4Lecl5r00F1fWS3VSUbmQ2MOeM49Z7CnHxgRRklxf3GmepxVxLIExFQS4PIyrGjDDP3Frfc", icon: "bedtime", message: "Pompompurin recomienda una noche de descanso reparador.", activity: "Prepara tu espacio para dormir 15 minutos más temprano hoy." },
+      { day: 21, character: "Pochacco", img: "https://lh3.googleusercontent.com/aida/ALJJyrDJGf3wTH3omXIHyW1ah4GT5ssRYfRU30bUu4-LNXe-E_IOWfQFd1BbbizDHjuwOCcujQpLSYZgta3-CUEL_WmwmBz_t2eIFB_f2e1HG2SsYIl6cmKi-QZ2Xgi3cAfew8xNQOGQIdzVdwulQtrXxotQ4PSpn1m1_LIcxEL1yTuDeckmazC_aYRJ022_asqIFrawWEtnQ0bjOFwBROBwYU6TQxDzRrpzzBHtNsWcDfo93FwY1LviDp-4iIQ", icon: "forest", message: "¡Bienvenido el invierno! Pochacco estrena bufanda.", activity: "Ordena un rincón pequeño de tu escritorio o habitación." },
+      { day: 22, character: "Little Twin Stars", img: "https://lh3.googleusercontent.com/aida/ALJJyrDHKIdCGufzBqz0ynqh0jjNq2sP1Z2JFy4TfFyhePHnI85-rC_xqVJ4yb4aiCZgfjcY6M1M9cANun00DPUTeRzAZkP6IjV08K9_5ztb_oqHHRRLgBNh3RTVrAgNH52Tb9T3XCvDIaG0SjZW-QJMJeLoEAGcrTMGXC09YmdynX12d2PYKQicg-WUCOriCLpRsYOV0LfZXHe8vUt_4-5fQP-uTyQr8V4qBIgNM5pw8mqUauQPTPK3dOxx", icon: "star", message: "Kiki y Lala encienden las luces del árbol mágico.", activity: "Mira una película corta o capítulo especial de temporada." },
+      { day: 23, character: "Tuxedosam", img: "https://lh3.googleusercontent.com/aida/ALJJyrAgAVwJXBEFTRb4vEk14kYxp_eaKEUYB-aPrWs-ZfDtf7q63tXK5pZoj9U3lxu3jFYQa5vJ2BpbQZaAOOpCVrkrek1WTrQrUdGzH3DyKMH9Ch9wZ5uF1Iox4u9M36N-0ZCdGAF8NoHY6LRb4ox__LxzVwdPoEbaZi97kZmQ9TIgYEeKI1RbdFtFckQGocGxAwkYLnIFSejamTp3glNkc2EQhFNCv8UifE5VoQVlLlSlYNkykDQC9HIGsrs", icon: "redeem", message: "Tuxedosam ya tiene todos los moños listos para mañana.", activity: "Envuelve o prepara un detalle hecho a mano para alguien." },
+      { day: 24, character: "Club Sanrio", img: "https://lh3.googleusercontent.com/aida/ALJJyrDYqjEwP9CUVC-vKxxqd2sByj5fPiddy67xJcIxxsbDDv4h0VeFNudlb09MBVBmrHx1bgAJvoPMG9pzhZJU8NsGbbeDwK5uR4XL3qM9kfpAbs7RrM8C3mpFHyhhn1gu4pkPFuD5VaGRbWkflFhsVTv8Q62r6oiPR5dWNCmGkRK81sqzL3E7i6d9Vc04kJftQ0zJt7eYls-FJRMQ4A18Esro-u0ZdZz1xDwiJDnt-i0xyu0NPqv9fog5i9MW80Y", icon: "nights_stay", message: "¡Es Nochebuena! Todo el club Sanrio se reúne junto a la chimenea.", activity: "Comparte una cena, abrazo o llamada especial con quienes quieres." },
+      { day: 25, character: "¡Feliz Navidad!", img: "https://lh3.googleusercontent.com/aida/ALJJyrDYqjEwP9CUVC-vKxxqd2sByj5fPiddy67xJcIxxsbDDv4h0VeFNudlb09MBVBmrHx1bgAJvoPMG9pzhZJU8NsGbbeDwK5uR4XL3qM9kfpAbs7RrM8C3mpFHyhhn1gu4pkPFuD5VaGRbWkflFhsVTv8Q62r6oiPR5dWNCmGkRK81sqzL3E7i6d9Vc04kJftQ0zJt7eYls-FJRMQ4A18Esro-u0ZdZz1xDwiJDnt-i0xyu0NPqv9fog5i9MW80Y", icon: "celebration", message: "¡Feliz Navidad de parte de Hello Kitty, My Melody, Kuromi, Cinnamoroll y Pompompurin!", activity: "Abre tu último regalo simbólico y celebra todo lo vivido este año." }
+    ];
+
+    const completedDays = new Set();
+    const STORAGE_KEY = "sanrio_adviento_completed";
+    const SOUND_KEY = "sanrio_adviento_sound";
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          parsed.forEach((value) => {
+            const day = Number(value);
+            if (Number.isInteger(day) && day >= 1 && day <= 25) completedDays.add(day);
+          });
+        }
+      }
+    } catch (e) {}
+
+    const demoParam = new URLSearchParams(window.location.search).get("demo");
+    const demoDay = demoParam === null ? null : Math.max(0, Math.min(25, Number(demoParam) || 0));
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function currentAdventDay() {
+      const now = new Date();
+      const month = now.getMonth() + 1;
+      if (month < 12) return 0;
+      if (month > 12) return 25;
+      return Math.min(now.getDate(), 25);
+    }
+
+    function unlockedThrough() {
+      const current = currentAdventDay();
+      return demoDay === null ? current : Math.max(current, demoDay);
+    }
+
+    function isUnlocked(day) {
+      return day <= unlockedThrough();
+    }
+
+    function featuredDay() {
+      const current = currentAdventDay();
+      return current === 0 ? 1 : Math.min(current, 25);
+    }
+
+    function daysUntilDecember() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 11, 1);
+      if (now >= start) return 0;
+      return Math.ceil((start - now) / 86400000);
+    }
+
+    let activeDay = 1;
+    let soundEnabled = true;
+    let audioCtx = null;
+    let closeTimer = null;
+    let confettiFrame = null;
+
+    try {
+      soundEnabled = localStorage.getItem(SOUND_KEY) !== "off";
+    } catch (e) {}
+
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playTone(ctx, frequency, delay, duration) {
+      const start = ctx.currentTime + delay;
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.12, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration + 0.02);
+    }
+
+    function playSound(kind) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      if (kind === "open") {
+        playTone(ctx, 659.25, 0, 0.16);
+        playTone(ctx, 880, 0.07, 0.22);
+      } else if (kind === "locked") {
+        playTone(ctx, 220, 0, 0.12);
+      } else if (kind === "complete") {
+        [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
+          playTone(ctx, frequency, index * 0.09, 0.26);
+        });
+      }
+    }
+
+    function initSoundToggle() {
+      const button = document.getElementById("sound-toggle");
+      const icon = document.getElementById("sound-icon");
+      icon.textContent = soundEnabled ? "volume_up" : "volume_off";
+      button.setAttribute("aria-label", soundEnabled ? "Silenciar sonidos" : "Activar sonidos");
+      button.setAttribute("aria-pressed", String(!soundEnabled));
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      try {
+        localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off");
+      } catch (e) {}
+      initSoundToggle();
+      if (soundEnabled) playSound("open");
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedDays]));
+      } catch (e) {}
+    }
+
+    function launchConfetti(big) {
+      if (prefersReducedMotion) return;
+      const canvas = document.getElementById("confetti-canvas");
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!width || !height) return;
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const colors = ["#FDBA45", "#FFD9DF", "#A4F3CA", "#B41254", "#176B4B"];
+      const pieces = Array.from({ length: big ? 150 : 70 }, () => ({
+        x: width * (0.15 + Math.random() * 0.7),
+        y: -10 - Math.random() * 80,
+        vx: (Math.random() - 0.5) * 3.4,
+        vy: 1.4 + Math.random() * 2.8,
+        size: 5 + Math.random() * 6,
+        rotation: Math.random() * Math.PI,
+        spin: (Math.random() - 0.5) * 0.28,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      if (confettiFrame) cancelAnimationFrame(confettiFrame);
+      function frame() {
+        ctx.clearRect(0, 0, width, height);
+        let alive = false;
+        pieces.forEach((piece) => {
+          piece.x += piece.vx;
+          piece.y += piece.vy;
+          piece.vy += 0.045;
+          piece.rotation += piece.spin;
+          if (piece.y < height + 20) {
+            alive = true;
+            ctx.save();
+            ctx.translate(piece.x, piece.y);
+            ctx.rotate(piece.rotation);
+            ctx.fillStyle = piece.color;
+            ctx.fillRect(-piece.size / 2, -piece.size / 2, piece.size, piece.size * 0.6);
+            ctx.restore();
+          }
+        });
+        if (alive) confettiFrame = requestAnimationFrame(frame);
+        else {
+          ctx.clearRect(0, 0, width, height);
+          confettiFrame = null;
+        }
+      }
+      frame();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("calendar-grid");
+      document.getElementById("progress-count").textContent = `${completedDays.size}/25`;
+      const current = currentAdventDay();
+      const hint = document.getElementById("grid-hint");
+      hint.textContent = current === 0 ? "Desde el 1 de diciembre" : current >= 25 ? "Todas disponibles" : "Toca para abrir";
+      grid.innerHTML = "";
+
+      ADVENT_DAYS.forEach((item) => {
+        const isCompleted = completedDays.has(item.day);
+        const isFinale = item.day === 25;
+        const isLocked = !isUnlocked(item.day);
+        const dayStr = String(item.day).padStart(2, "0");
+        const focusClasses = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary";
+        const hoverClasses = isLocked ? "" : "hover:scale-[1.02] cursor-pointer";
+        const card = document.createElement("button");
+        card.type = "button";
+        card.setAttribute("data-component-type", "card");
+        card.setAttribute("aria-label", isLocked
+          ? `Día ${item.day}: bloqueado, disponible el ${item.day} de diciembre`
+          : `Día ${item.day}: ${item.character}${isCompleted ? ", completado" : ""}`);
+        if (isLocked) card.setAttribute("aria-disabled", "true");
+
+        if (isFinale) {
+          card.setAttribute("data-component-id", "card-door-finale");
+          card.setAttribute("data-component-variant", "filled");
+          card.className = `col-span-2 sm:col-span-3 lg:col-span-4 rounded-lg p-gutter-lg flex flex-row items-center justify-between gap-gutter-md border text-left ${isLocked ? "bg-light-surface-container text-light-on-surface-variant border-light-outline-variant opacity-70" : "bg-light-primary text-light-on-primary border-light-primary"} transition-transform duration-state-change ease-state-change ${hoverClasses} ${focusClasses}`;
+          card.innerHTML = `
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-gold-star text-light-on-surface shrink-0">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">${isLocked ? "lock" : item.icon}</span>
+              </span>
+              <div class="flex flex-col text-left min-w-0">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">DÍA 25 · GRAN FINAL</span>
+                <span data-design-text-token="title-md" class="font-body text-title-md">${item.character}</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-md" class="font-body text-label-md px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary shrink-0">
+              ${isLocked ? "Bloqueado" : isCompleted ? "Abierto" : "Abrir"}
+            </span>
+          `;
+        } else {
+          card.setAttribute("data-component-id", isLocked ? "card-door-locked" : isCompleted ? "card-door-completed" : "card-interactive-2");
+          card.setAttribute("data-component-variant", isLocked ? "locked" : isCompleted ? "filled" : "interactive");
+          const tone = isLocked
+            ? "bg-light-surface-container text-light-on-surface-variant opacity-70"
+            : isCompleted
+              ? "bg-light-secondary-container text-light-on-secondary-container border-light-outline-variant"
+              : "bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant";
+          card.className = `rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm text-left border ${tone} transition-transform duration-state-change ease-state-change ${hoverClasses} ${focusClasses}`;
+          const iconColor = isLocked || isCompleted ? "opacity-70" : "text-light-primary";
+          const statusLabel = isLocked ? "Bloqueada" : isCompleted ? "Abierto" : "Sorpresa";
+          card.innerHTML = `
+            <header class="w-full flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums ${iconColor}">${dayStr}</span>
+              <span class="material-symbols-outlined text-title-md ${iconColor}" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">
+                ${isLocked ? "lock" : isCompleted ? "check_circle" : item.icon}
+              </span>
+            </header>
+            <div class="w-full flex flex-col items-start gap-gutter-xs pt-gutter-xs min-w-0">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-left leading-tight">${item.character}</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm opacity-80">${statusLabel}</span>
+            </div>
+          `;
+        }
+
+        card.addEventListener("click", () => openDayModal(item.day));
+        grid.appendChild(card);
+      });
+    }
+
+    function renderFeatured() {
+      const day = featuredDay();
+      const item = ADVENT_DAYS.find((entry) => entry.day === day) || ADVENT_DAYS[0];
+      const current = currentAdventDay();
+      const locked = !isUnlocked(day);
+      const done = completedDays.has(day);
+      const focusClasses = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary";
+
+      document.getElementById("featured-day-label").textContent = `Día ${day}`;
+      const image = document.getElementById("featured-image");
+      image.src = item.img;
+      image.alt = item.character;
+      document.getElementById("featured-character").textContent = item.character;
+      document.getElementById("featured-activity").textContent = item.activity;
+
+      const button = document.getElementById("featured-button");
+      const icon = document.getElementById("featured-button-icon");
+      const label = document.getElementById("featured-button-label");
+      button.dataset.day = String(day);
+
+      if (locked) {
+        button.disabled = true;
+        icon.textContent = "lock";
+        label.textContent = current === 0 ? "Abre el 1 de diciembre" : "Bloqueado";
+        button.className = `inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface-variant font-body opacity-70 ${focusClasses}`;
+      } else if (done) {
+        button.disabled = true;
+        icon.textContent = "check_circle";
+        label.textContent = "¡Completado!";
+        button.className = `inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-body ${focusClasses}`;
+      } else {
+        button.disabled = false;
+        icon.textContent = "redeem";
+        label.textContent = `Abrir Día ${day}`;
+        button.className = `inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:scale-95 ${focusClasses}`;
+      }
+
+      const status = document.getElementById("hero-status-text");
+      const intro = document.getElementById("hero-intro");
+      const range = document.getElementById("hero-date-label");
+      if (current === 0) {
+        const remaining = daysUntilDecember();
+        status.textContent = remaining === 1 ? "Empieza mañana" : `Faltan ${remaining} días`;
+        intro.textContent = "Las 25 puertas se abren del 1 al 25 de diciembre. Vuelve pronto para descubrir la primera sorpresa.";
+      } else if (current >= 25) {
+        status.textContent = "Edición Diciembre";
+        intro.textContent = "La Navidad ya llegó, pero puedes volver a abrir todas las puertas y revivir los 25 momentos mágicos.";
+      } else {
+        status.textContent = "Edición Diciembre";
+        intro.textContent = "Toca cualquier puerta numerada para descubrir el mensaje del día y completar su actividad navideña.";
+      }
+      range.textContent = "1 – 25 DIC";
+    }
+
+    function openFeaturedDay() {
+      const day = featuredDay();
+      if (isUnlocked(day)) openDayModal(day);
+    }
+
+    function openDayModal(dayNum) {
+      const item = ADVENT_DAYS.find((entry) => entry.day === dayNum);
+      if (!item) return;
+      activeDay = dayNum;
+
+      const locked = !isUnlocked(dayNum);
+      const isDone = completedDays.has(dayNum);
+      const dayLabel = String(item.day).padStart(2, "0");
+      const pill = document.getElementById("modal-day-pill");
+      const desc = document.getElementById("modal-desc");
+      const message = document.getElementById("modal-message");
+      const activity = document.getElementById("modal-activity");
+      const activityBox = document.getElementById("modal-activity-box");
+      const image = document.getElementById("modal-image");
+      const completeBtn = document.getElementById("modal-complete-btn");
+      const completeLabel = document.getElementById("modal-complete-label");
+      const body = document.getElementById("modal-body");
+
+      document.getElementById("modal-title").textContent = item.character;
+      image.src = item.img;
+      image.alt = item.character;
+      completeBtn.disabled = false;
+
+      if (locked) {
+        pill.textContent = `DÍA ${dayLabel} · BLOQUEADO`;
+        desc.textContent = `Disponible el ${item.day} de diciembre`;
+        message.textContent = `Esta puerta se abre el ${item.day} de diciembre. ¡Vuelve ese día para descubrir la sorpresa de ${item.character}!`;
+        activity.textContent = "";
+        activityBox.classList.add("hidden");
+        completeBtn.classList.add("hidden");
+        playSound("locked");
+      } else {
+        pill.textContent = `DÍA ${dayLabel} · DICIEMBRE`;
+        desc.textContent = "Mensaje y mini actividad del día";
+        message.textContent = item.message;
+        activity.textContent = item.activity;
+        activityBox.classList.remove("hidden");
+        completeBtn.classList.remove("hidden");
+        if (isDone) {
+          completeBtn.className = "inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-body";
+          completeLabel.textContent = "¡Completado!";
+        } else {
+          completeBtn.className = "inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:scale-95";
+          completeLabel.textContent = "Completar reto";
+        }
+        playSound("open");
+        if (!prefersReducedMotion) {
+          body.classList.remove("door-animate");
+          void body.offsetWidth;
+          body.classList.add("door-animate");
+        }
+      }
+
+      const modal = document.getElementById("day-modal");
+      if (typeof modal.showModal === "function") modal.showModal();
+      if (!locked && !prefersReducedMotion) launchConfetti(false);
+    }
+
+    function closeDayModal() {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      const modal = document.getElementById("day-modal");
+      if (typeof modal.close === "function") modal.close();
+    }
+
+    function completeCurrentDay() {
+      if (!isUnlocked(activeDay)) return;
+      const isNew = !completedDays.has(activeDay);
+      const isFinale = activeDay === 25;
+      document.getElementById("modal-complete-btn").disabled = true;
+
+      if (isNew) {
+        completedDays.add(activeDay);
+        saveProgress();
+        renderGrid();
+        renderFeatured();
+        document.getElementById("modal-complete-btn").className = "inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-body";
+        document.getElementById("modal-complete-label").textContent = "¡Completado!";
+        const badge = document.getElementById("progress-badge");
+        badge.classList.remove("badge-animate");
+        void badge.offsetWidth;
+        badge.classList.add("badge-animate");
+        playSound("complete");
+        launchConfetti(isFinale);
+      }
+
+      const delay = isNew && !prefersReducedMotion ? (isFinale ? 1800 : 900) : 0;
+      if (delay) closeTimer = setTimeout(closeDayModal, delay);
+      else closeDayModal();
+    }
+
+    document.getElementById("day-modal").addEventListener("click", (event) => {
+      if (event.target === event.currentTarget) closeDayModal();
+    });
+
+    initSoundToggle();
+    renderGrid();
+    renderFeatured();
+  </script>
+
+
+</body></html>
